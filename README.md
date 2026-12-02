@@ -66,7 +66,34 @@ For the visitor counter, Nginx must overwrite the IP header sent to the app:
 proxy_set_header X-Real-IP $remote_addr;
 ```
 
-The counter stores only an HMAC hash of that address, never the raw IP.
+Visitors use an HttpOnly anonymous browser cookie, hashed with HMAC before
+storage, matching Hadith Hotel 2. IP addresses are used only for approximate
+event geolocation and are never stored in the database. Common crawlers are
+excluded. Homepage totals count visit/download events; unique browsers remain
+separate. Each metric opens its own cities, regions and countries breakdown.
+
+Apply `db/init/003-metrics-events.sql` before deploying the new app. It preserves
+the old visitor baseline and download totals, importing them only once. Test
+the functions with `db/tests/metrics-parity.sql`; its test writes roll back.
+
+On this VPS, PostgREST uses host PostgreSQL on port 5433, while the checked-in
+Compose default uses its local `db` service. Preserve the VPS Compose override.
+The Mecca Docker bridge must be permitted to reach **only** the intended host
+database endpoint; a dropped connection makes both metrics endpoints return
+503 even when the app container is healthy. For the current network the scoped
+rule is:
+
+```bash
+ufw allow in on br-2b0fa4df5e6e from 172.20.0.0/16 to 172.17.0.1 port 5433 proto tcp comment 'makka visitor-api host PostgreSQL'
+```
+
+Recheck the bridge/subnet after recreating the Compose network. Do not expose
+PostgREST or PostgreSQL publicly to fix metrics connectivity.
+
+The optional `db/seed/initial-52.sql` inserts exactly 52 synthetic visitor/event
+records and is safe to rerun. It is deliberately outside automatic migrations.
+Their internal `record_source = 'seed:2026-12-02:initial-52'` distinguishes them
+from live and imported events; the seed creates no downloads or raw IPs.
 
 ## News and event video
 

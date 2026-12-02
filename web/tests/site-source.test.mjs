@@ -121,7 +121,10 @@ test("visitor tracking covers every page while the card remains homepage-only", 
   const layout = await readFile(path.join(root, "app", "layout.tsx"), "utf8");
   const counter = await readFile(path.join(root, "app", "components", "VisitorCounter.tsx"), "utf8");
   const tracker = await readFile(path.join(root, "app", "components", "VisitorTracker.tsx"), "utf8");
-  const tracking = await readFile(path.join(root, "app", "components", "visitorTracking.ts"), "utf8");
+  const tracking = await readFile(path.join(root, "app", "lib", "siteMetrics.ts"), "utf8");
+  const identity = await readFile(path.join(root, "app", "lib", "visitorIdentity.ts"), "utf8");
+  const service = await readFile(path.join(root, "app", "lib", "metricsService.ts"), "utf8");
+  const geography = await readFile(path.join(root, "app", "components", "GeographicBreakdownModal.tsx"), "utf8");
   const route = await readFile(path.join(root, "app", "api", "visitors", "route.ts"), "utf8");
   const logger = await readFile(path.join(root, "app", "lib", "logger.ts"), "utf8");
 
@@ -136,15 +139,14 @@ test("visitor tracking covers every page while the card remains homepage-only", 
   assert.match(counter, /registerVisitor\(\)/);
   assert.match(tracking, /registration \?\?=/);
   assert.match(tracking, /fetch\("\/api\/visitors"/);
-  assert.match(counter, /role="dialog"/);
-  assert.match(route, /crypto\.subtle/);
-  assert.match(route, /x-real-ip/);
-  assert.match(route, /x-forwarded-proto/);
-  assert.match(route, /defaultMajorCities/);
-  assert.match(route, /visitor_overview/);
-  assert.match(route, /Cache-Control/);
-  assert.match(route, /visitor\.geolocation\.failed/);
-  assert.match(route, /visitor\.database\.write/);
+  assert.match(geography, /role="dialog"/);
+  assert.match(identity, /crypto\.subtle/);
+  assert.match(identity, /x-real-ip/);
+  assert.match(identity, /x-forwarded-proto/);
+  assert.match(service, /visitor_overview_v2/);
+  assert.match(service, /Cache-Control/);
+  assert.match(service, /visitor\.geolocation\.failed/);
+  assert.match(service, /visitor\.database\.write/);
   assert.match(route, /visitor\.request\.completed/);
   assert.match(logger, /JSON\.stringify/);
   assert.match(logger, /service: "makka-hotel"/);
@@ -170,8 +172,9 @@ test("profile download tracking uses PostgREST and homepage UI hooks", async () 
   const sitePage = await readFile(path.join(root, "app", "components", "SitePage.tsx"), "utf8");
   const counter = await readFile(path.join(root, "app", "components", "VisitorCounter.tsx"), "utf8");
   const link = await readFile(path.join(root, "app", "components", "ProfileDownloadLink.tsx"), "utf8");
-  const tracking = await readFile(path.join(root, "app", "components", "downloadTracking.ts"), "utf8");
-  const route = await readFile(path.join(root, "app", "api", "downloads", "profile", "route.ts"), "utf8");
+  const tracking = await readFile(path.join(root, "app", "lib", "siteMetrics.ts"), "utf8");
+  const service = await readFile(path.join(root, "app", "lib", "metricsService.ts"), "utf8");
+  const identity = await readFile(path.join(root, "app", "lib", "visitorIdentity.ts"), "utf8");
 
   assert.match(compose, /db\/init:\/migrations:ro/);
   assert.match(compose, /for f in \/migrations\/\*\.sql/);
@@ -187,7 +190,7 @@ test("profile download tracking uses PostgREST and homepage UI hooks", async () 
   assert.match(link, /trackProfileDownload/);
   assert.match(link, /Mecca-Hotel-Summary\.pdf/);
   assert.match(tracking, /fetch\("\/api\/downloads\/profile"/);
-  assert.match(route, /register_profile_download/);
-  assert.match(route, /download_overview/);
-  assert.match(route, /x-real-ip/);
+  assert.match(service, /register_profile_download/);
+  assert.match(service, /download_overview/);
+  assert.match(identity, /x-real-ip/);
 });
