@@ -2,7 +2,10 @@ import type { Locale } from "./content";
 
 export const titfStory = {
   slug: "mecca-hotel-tashkent-international-tourism-fair",
-  image: "/images/news/titf-conference-handshake.webp",
+  image: "/images/news/titf-handshake.jpg",
+  imageWidth: 1280,
+  imageHeight: 853,
+  supportingImages: ["/images/news/titf-signing.jpg", "/images/news/titf-delegation.jpg"],
   video: "/videos/news/titf-handover.mp4",
 };
 
@@ -18,6 +21,7 @@ type NewsCopy = {
   article: {
     title: string; excerpt: string; alt: string; caption: string;
     lead: string; sections: { title: string; paragraphs: string[] }[];
+    photos: { alt: string; caption: string }[];
     filmCaption: string;
   };
 };
@@ -35,7 +39,11 @@ export const newsCopy: Record<Locale, NewsCopy> = {
       title: "Mecca Hotel appointed an official participant at TITF",
       excerpt: "An official handover and signing alongside Mr. Riskulov Akbar Tolibjonovich mark a new step in tourism and hospitality cooperation between Indonesia and Uzbekistan.",
       alt: "Representatives shake hands during the official handover at the Tashkent International Tourism Fair",
-      caption: "The official handover and signing at the Tashkent International Tourism Fair (TITF).",
+      caption: "A handshake marks the official handover at the Tashkent International Tourism Fair (TITF).",
+      photos: [
+        { alt: "Representatives sign documents at TITF with the flags of Uzbekistan and Indonesia on the table", caption: "The signing ceremony at TITF, with the flags of Uzbekistan and Indonesia." },
+        { alt: "Five participants pose together in front of the TITF backdrop", caption: "Participants gather for a group photograph following the ceremony." },
+      ],
       lead: "Mecca Hotel has marked its appointment as an official participant at the Tashkent International Tourism Fair (TITF), following an official handover and signing alongside Mr. Riskulov Akbar Tolibjonovich. The occasion represents a significant step in the hotel’s engagement with the international tourism and hospitality community.",
       sections: [
         { title: "A platform for international cooperation", paragraphs: [
@@ -62,7 +70,11 @@ export const newsCopy: Record<Locale, NewsCopy> = {
       title: "Mecca Hotel стал официальным участником TITF",
       excerpt: "Официальная церемония и подписание с участием господина Рискулова Акбара Толибжоновича стали новым шагом в сотрудничестве Индонезии и Узбекистана в сфере туризма и гостеприимства.",
       alt: "Рукопожатие представителей на официальной церемонии Ташкентской международной туристической ярмарки",
-      caption: "Официальная церемония и подписание на Ташкентской международной туристической ярмарке (TITF).",
+      caption: "Рукопожатие в ходе официальной церемонии на Ташкентской международной туристической ярмарке (TITF).",
+      photos: [
+        { alt: "Представители подписывают документы на TITF; на столе флаги Узбекистана и Индонезии", caption: "Церемония подписания на TITF с флагами Узбекистана и Индонезии." },
+        { alt: "Пять участников позируют для совместного снимка на фоне стенда TITF", caption: "Общая фотография участников после церемонии." },
+      ],
       lead: "Mecca Hotel получил статус официального участника Ташкентской международной туристической ярмарки (TITF). Назначение было отмечено официальной церемонией и подписанием с участием господина Рискулова Акбара Толибжоновича. Это событие стало важным шагом в развитии связей отеля с международным туристическим и гостиничным сообществом.",
       sections: [
         { title: "Площадка для международного сотрудничества", paragraphs: [
@@ -89,7 +101,11 @@ export const newsCopy: Record<Locale, NewsCopy> = {
       title: "Mecca Hotel TITFning rasmiy ishtirokchisi etib tayinlandi",
       excerpt: "Janob Riskulov Akbar Tolibjonovich ishtirokidagi rasmiy topshirish va imzolash marosimi Indoneziya va O‘zbekiston o‘rtasidagi turizm hamda mehmondo‘stlik hamkorligida yangi qadam bo‘ldi.",
       alt: "Toshkent xalqaro turizm yarmarkasidagi rasmiy topshirish marosimida vakillar qo‘l siqishmoqda",
-      caption: "Toshkent xalqaro turizm yarmarkasi (TITF) doirasidagi rasmiy topshirish va imzolash marosimi.",
+      caption: "Toshkent xalqaro turizm yarmarkasidagi (TITF) rasmiy topshirish marosimida qo‘l siqish lahzasi.",
+      photos: [
+        { alt: "Vakillar TITFda hujjatlarni imzolamoqda; stolda O‘zbekiston va Indoneziya bayroqlari", caption: "O‘zbekiston va Indoneziya bayroqlari bilan TITFdagi imzolash marosimi." },
+        { alt: "Besh nafar ishtirokchi TITF yozuvi fonida birgalikda suratga tushmoqda", caption: "Marosimdan so‘ng ishtirokchilarning umumiy surati." },
+      ],
       lead: "Mecca Hotel Toshkent xalqaro turizm yarmarkasining (TITF) rasmiy ishtirokchisi etib tayinlandi. Ushbu tayinlov janob Riskulov Akbar Tolibjonovich ishtirokidagi rasmiy topshirish va imzolash marosimi bilan nishonlandi. Bu voqea mehmonxonaning xalqaro turizm va mehmondo‘stlik hamjamiyati bilan aloqalarini rivojlantirishda muhim qadam bo‘ldi.",
       sections: [
         { title: "Xalqaro hamkorlik uchun maydon", paragraphs: [

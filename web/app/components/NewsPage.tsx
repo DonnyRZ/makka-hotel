@@ -21,15 +21,21 @@ export function NewsPage({ locale, article = false }: { locale: Locale; article?
             <a className="arrow-link" href="#film">{copy.watch}<span aria-hidden="true">↓</span></a>
           </header>
           <figure className="container article-photo">
-            <img src={titfStory.image} alt={story.alt} width={1478} height={1064} fetchPriority="high" />
+            <img src={titfStory.image} alt={story.alt} width={titfStory.imageWidth} height={titfStory.imageHeight} fetchPriority="high" />
             <figcaption>{story.caption}</figcaption>
           </figure>
           <div className="article-body">
             <p className="article-lead">{story.lead}</p>
-            {story.sections.map((section) => (
+            {story.sections.map((section, index) => (
               <section key={section.title}>
                 <h2>{section.title}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {titfStory.supportingImages[index] && story.photos[index] && (
+                  <figure className="article-inline-photo">
+                    <img src={titfStory.supportingImages[index]} alt={story.photos[index].alt} width={titfStory.imageWidth} height={titfStory.imageHeight} loading="lazy" />
+                    <figcaption>{story.photos[index].caption}</figcaption>
+                  </figure>
+                )}
               </section>
             ))}
             <section id="film" className="article-film">
@@ -56,7 +62,7 @@ export function NewsPage({ locale, article = false }: { locale: Locale; article?
           </header>
           <section className="container news-feature" aria-labelledby="featured-title">
             <Link className="news-feature-image" href={href} aria-label={story.title}>
-              <img src={titfStory.image} alt={story.alt} width={1478} height={1064} fetchPriority="high" />
+              <img src={titfStory.image} alt={story.alt} width={titfStory.imageWidth} height={titfStory.imageHeight} fetchPriority="high" />
               <span className="news-format">{copy.format}</span>
             </Link>
             <div className="news-feature-copy">

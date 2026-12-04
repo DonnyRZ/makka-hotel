@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: story.title, description: story.excerpt,
     alternates: { canonical: newsPath(lang, slug), languages: Object.fromEntries(locales.map((locale) => [locale, newsPath(locale, slug)])) },
-    openGraph: { type: "article", title: story.title, description: story.excerpt, images: [{ url: titfStory.image, width: 1478, height: 1064, alt: story.alt }] },
+    openGraph: { type: "article", title: story.title, description: story.excerpt, images: [{ url: titfStory.image, width: titfStory.imageWidth, height: titfStory.imageHeight, alt: story.alt }] },
     twitter: { card: "summary_large_image", title: story.title, description: story.excerpt, images: [titfStory.image] },
   };
 }
